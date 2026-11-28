@@ -1,4 +1,5 @@
 import "./PainelRelatorios.css";
+import { resumirDespesasPorCategoria } from "../utils/resumirDespesasPorCategoria";
 
 function PainelRelatorios({
     transacoes,
@@ -6,39 +7,14 @@ function PainelRelatorios({
 
 })
 {
-    //funçao para calcular o total gasto em uma categoria, recebe o nome da categoria e retorna o total gasto nessa categoria
-    function calcularTotalPorCategoria(categoria){
-        return transacoes
-        .filter(t => t.categoria === categoria && t.tipo === 'saida')
-        .reduce((acumulador, t) => acumulador + t.valor, 0)
-        }
+    const { categorias, totalGeralSaidas } = resumirDespesasPorCategoria(transacoes);
 
-    //cria uma lista de categorias unicas a partir das transaçoes, usando o set para garantir que sejam unicas e o filter para remover categorias vazias ou nulas
-    const categoriasUnicas = [...new Set(
-        transacoes
-        .filter(t => t.tipo === 'saida')
-        .map(t=> t.categoria)
-        .filter(cat => cat !== undefined && cat !== null && cat !== '')
-    )];
-
-    const totalGeralSaidas = transacoes
-    .filter(t => t.tipo === 'saida')
-    .reduce((acumulador, t)=> acumulador + Number(t.valor), 0)
-    
     return(
         <div className="painel-relatorios">
             <h2 className="titulo-relatorio">Resumo por Categoria</h2>
 
             <div className="lista-resumo">
-            {categoriasUnicas.map(categoria => {
-                const total = calcularTotalPorCategoria(categoria);
-
-                //cacular a porcentagem dos produtos baseado no valor total
-                const porcentagem = totalGeralSaidas > 0
-                    ? ((total / totalGeralSaidas) * 100).toFixed(1)
-                    : 0;
-
-
+            {categorias.map(({ categoria, total, porcentagem }) => {
                 return (
                     <div key={categoria} className="resumo-categoria">
                         <div className="info-resumo-esquerda">
