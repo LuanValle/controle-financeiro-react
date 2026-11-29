@@ -80,15 +80,17 @@ function PainelPrincipal({
 
             {/* Filtro de transações */}
             <div className='painel-filtros'>
-                <button className={filtro === 'todos' ? 'btn-filtro btn-filtro-ativo' : 'btn-filtro'} onClick={() => setFiltro('todos')}>Todos</button>
-                <button className={filtro === 'entrada' ? 'btn-filtro btn-filtro-ativo' : 'btn-filtro'} onClick={() => setFiltro('entrada')}>Entradas</button>
-                <button className={filtro === 'saida' ? 'btn-filtro btn-filtro-ativo' : 'btn-filtro'} onClick={() => setFiltro('saida')}>Saídas</button>
+                <button className={filtro === 'todos' ? 'btn-filtro btn-filtro-ativo' : 'btn-filtro'} aria-pressed={filtro === 'todos'} onClick={() => setFiltro('todos')}>Todos</button>
+                <button className={filtro === 'entrada' ? 'btn-filtro btn-filtro-ativo' : 'btn-filtro'} aria-pressed={filtro === 'entrada'} onClick={() => setFiltro('entrada')}>Entradas</button>
+                <button className={filtro === 'saida' ? 'btn-filtro btn-filtro-ativo' : 'btn-filtro'} aria-pressed={filtro === 'saida'} onClick={() => setFiltro('saida')}>Saídas</button>
             </div>
 
             {/* Lista de transações */}
-            {transacoes.length === 0 && (
+            {transacoesFiltradas.length === 0 && (
                 <div style={{ textAlign: 'center', color: '#6b7280', marginTop: '20px' }}>
-                    <p>Nenhuma transação encontrada.</p>
+                    <p>{transacoes.length === 0
+                        ? 'Nenhuma transação encontrada.'
+                        : 'Nenhuma transação corresponde ao filtro selecionado.'}</p>
                 </div>
             )}
 
