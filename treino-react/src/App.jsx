@@ -100,8 +100,7 @@ function App() {
 
       setNovaDescricao(""); //limpa o campo de descricao
       setNovoValor(""); //limpa o campo de valor
-      setNovoTipo("entrada"); //reseta o tipo para 'entrada'
-      setNovaCategoria("Alimentação"); //reseta a categoria para 'Alimentação'
+      mudarTipo("entrada");
       setModalAberto(false); //fecha o modal de confirmaçao
       setNovaData(new Date().toISOString().split('T')[0]) //reseta a data para a data atual
 
@@ -136,9 +135,8 @@ function App() {
   //funçao para limpar o modal quando for abrir novatransacao
   function prepararNovaTransacao(){
     setNovaDescricao("");
-    setNovaCategoria("salario");
     setNovoValor("");
-    setNovoTipo("entrada");
+    mudarTipo("entrada");
     setTransacaoEmEdicao(null);
     setModalAberto(true);
   }
