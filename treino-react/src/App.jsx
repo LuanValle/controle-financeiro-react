@@ -20,6 +20,7 @@ import { formatarDinheiro } from "./utils/formatarDinheiro";
 import { calcularSaldo } from "./utils/calcularSaldo";
 import { filtrarTransacoes } from "./utils/filtrarTransacoes";
 import { criarDadosData } from "./utils/criarDadosData";
+import { dataLocalParaCampo, dataTransacaoParaCampo } from "./utils/dataParaCampo";
 import { obterCategoriaPadrao } from "./utils/obterCategoriaPadrao";
 
 
@@ -46,7 +47,7 @@ function App() {
   const [modalAberto, setModalAberto] = useState(false); //controla quando abrimos ou fechamos o modal de confirmaçao
   const [novaCategoria, setNovaCategoria] = useState(obterCategoriaPadrao("entrada")); //controla o valor do campo de categoria
   const [transacaoEmEdicao, setTransacaoEmEdicao] = useState(null); //se for null ta criando uma nova, se tiver id, editando
-  const [novaData, setNovaData] = useState(new Date().toISOString().split('T')[0])
+  const [novaData, setNovaData] = useState(dataLocalParaCampo);
 
 
   //funçao para mudar o tipo e garantir que a categoria faça sentido
@@ -71,17 +72,11 @@ function App() {
 
   //funçao para adicionar valores
   async function adicionarTransacao() {
-    if (!novaDescricao || !novoValor) return;
+    if (!novaDescricao || !novoValor || !novaData) return;
 
     setCarregando(true);
 
-    const dataObjeto = new Date(novaData);
-    dataObjeto.setMinutes(dataObjeto.getMinutes() + dataObjeto.getTimezoneOffset());
-
-    const dadosData = criarDadosData(dataObjeto);
-
     const novaTransacao = {
-      ...dadosData,
       descricao: novaDescricao,
       categoria: novaCategoria,
       valor: Number(novoValor), //garante que o valor seja um numero
@@ -89,10 +84,14 @@ function App() {
     };
 
     try {
+      if (!transacaoEmEdicao || novaData !== transacaoEmEdicao.dataOriginal) {
+        const dataObjeto = new Date(novaData + "T00:00:00");
+        Object.assign(novaTransacao, criarDadosData(dataObjeto));
+      }
 
       //condiçao para verificar se estamos editando ou criando uma nova transaçao
       if(transacaoEmEdicao !== null){
-        await atualizarTransacao(transacaoEmEdicao, novaTransacao); //chama a funçao de atualizar a transaçao, passando o id da transaçao em ediçao e os novos dados da transaçao
+        await atualizarTransacao(transacaoEmEdicao.id, novaTransacao); //chama a funçao de atualizar a transaçao, passando o id da transaçao em ediçao e os novos dados da transaçao
 
       }else{
         await salvarTransacao(novaTransacao); //chama a funçao de salvar a nova transaçao, passando os
@@ -103,7 +102,7 @@ function App() {
       setNovoTipo("entrada"); //reseta o tipo para 'entrada'
       setNovaCategoria("Alimentação"); //reseta a categoria para 'Alimentação'
       setModalAberto(false); //fecha o modal de confirmaçao
-      setNovaData(new Date().toISOString().split('T')[0]) //reseta a data para a data atual
+      setNovaData(dataLocalParaCampo()); //reseta a data para a data atual
 
     } catch (error) {
       //se o valor for igual a zero, nao entra na lista de transaçoes, entao nao tem
@@ -126,7 +125,9 @@ function App() {
     setNovoTipo(transacao.tipo);
 
     //mudar o modo
-    setTransacaoEmEdicao(transacao.id);
+    const dataOriginal = dataTransacaoParaCampo(transacao);
+    setNovaData(dataOriginal);
+    setTransacaoEmEdicao({ id: transacao.id, dataOriginal });
 
     //abrir a janela
     setModalAberto(true);
@@ -140,6 +141,7 @@ function App() {
     setNovoValor("");
     setNovoTipo("entrada");
     setTransacaoEmEdicao(null);
+    setNovaData(dataLocalParaCampo());
     setModalAberto(true);
   }
 
