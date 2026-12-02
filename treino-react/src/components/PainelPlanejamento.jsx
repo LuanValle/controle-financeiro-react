@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./PainelPlanejamento.css";
+import { obterDiasDoMes } from "../utils/obterDiasDoMes";
 
 export default function PainelPlanejamento({
     transacoes, formatarDinheiro,
@@ -36,12 +37,11 @@ export default function PainelPlanejamento({
 
     const orcamento = saldoReal;
 
-    const diasDoMes = Array.from({ length: 30 }, (_, index) => index + 1)
-    const orcamentoDiario = orcamento / 30;
+    const quantidadeDias = obterDiasDoMes(anoVisualizado, mesVisualizado);
+    const diasDoMes = Array.from({ length: quantidadeDias }, (_, index) => index + 1);
 
     //pega a data atual para destacar o dia atual na tabela
     const hoje = new Date();
-    const diaHoje = hoje.getDate();
     const mesHoje = hoje.getMonth() + 1;
     const anoHoje = hoje.getFullYear();
 
@@ -84,10 +84,10 @@ export default function PainelPlanejamento({
                             const gastoTotalDoDia = transacoesDoDia.reduce((soma, t) => soma + t.valor, 0);
                             const saldoDisponivel = orcamento - gastoAcumulado;
 
-                            const diasRestantes = (30 - dia) + 1;
+                            const diasRestantes = quantidadeDias - dia + 1;
                             const metaReal = saldoDisponivel / diasRestantes;
 
-                            const diaHoje = new Date().getDate();
+                            const diaHoje = hoje.getDate();
 
                             //filtra todas as entradas do dia
                             const entradasDoDia = transacoesDoMes.filter(t => t.dia === dia && t.tipo === 'entrada');
