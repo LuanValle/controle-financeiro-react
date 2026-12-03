@@ -94,6 +94,11 @@ h2 {
     gap: 20px;
 }
 
+.campo-valor-reserva {
+    display: grid;
+    gap: 6px;
+}
+
 .painel-formulario input[type="text"]{
     flex: 2; /* O campo de descrição pode ser maior */
 }
