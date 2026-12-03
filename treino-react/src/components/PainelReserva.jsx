@@ -14,12 +14,16 @@ function PainelReserva({
         <h3 style={{color: '#3b82f6'}}>
         Reserva de Emergência: {formatarDinheiro(reserva)}
         </h3>
-        <input type="number"
-        placeholder='Valor da reserva'
-        className='campo-entrada'
-        value={valorInputReserva}
-        onChange={(evento)=> setValorInputReserva(evento.target.value)}
-        />
+        <div className='campo-valor-reserva'>
+            <label htmlFor="valor-reserva">Valor da reserva (R$)</label>
+            <input
+                id="valor-reserva"
+                type="number"
+                className='campo-entrada'
+                value={valorInputReserva}
+                onChange={(evento)=> setValorInputReserva(evento.target.value)}
+            />
+        </div>
         <button className='btn-adicionar' onClick={guardarReserva}>Guardar</button>
         <button className='btn-adicionar' onClick={resgatarReserva}>Resgatar</button>
 
