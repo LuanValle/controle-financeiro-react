@@ -75,3 +75,18 @@ test('lançamentos compensados preservam o saldo anterior positivo ou negativo',
         assert.equal(calcularSaldo([...anteriores, ...parCompensado.toReversed()]), saldo);
     }
 });
+
+test('saldo soma valores antigos registrados como texto numérico', () => {
+    const transacoes = [
+        { tipo: 'entrada', valor: '100.50' },
+        { tipo: 'entrada', valor: 20 },
+        { tipo: 'saida', valor: '40.25' },
+    ];
+
+    assert.equal(calcularSaldo(transacoes), 80.25);
+    assert.equal(calcularSaldo(transacoes.toReversed()), 80.25);
+});
+
+test('saldo com somente uma entrada textual continua sendo um número', () => {
+    assert.equal(calcularSaldo([{ tipo: 'entrada', valor: '0.50' }]), 0.5);
+});
