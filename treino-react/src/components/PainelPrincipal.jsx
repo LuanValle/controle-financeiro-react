@@ -24,21 +24,24 @@ function PainelPrincipal({
                 <h3 className="modal-titulo">{transacaoEmEdicao == null ? 'Adicionar' : 'Editar'} Transação</h3>
 
                 {/* Campo de descriçao */}
-                <input type="text" placeholder='Descrição' className='campo-entrada' value={novaDescricao} onChange={(evento) => setNovaDescricao(evento.target.value)} />
+                <label className="modal-label" htmlFor="transacao-descricao">Descrição</label>
+                <input id="transacao-descricao" type="text" placeholder='Descrição' className='campo-entrada' value={novaDescricao} onChange={(evento) => setNovaDescricao(evento.target.value)} />
 
                 {/* Campo de data */}
-                <label className="modal-label">Data da Transação</label>
-                <input type="date" value={novaData} onChange={(e) => setNovaData(e.target.value)} className="input-custom"/>
+                <label className="modal-label" htmlFor="transacao-data">Data da Transação</label>
+                <input id="transacao-data" type="date" value={novaData} onChange={(e) => setNovaData(e.target.value)} className="input-custom"/>
 
                 {/* Campo de tipo */}
-                <select name="tipo" id="tipo" className='campo-entrada' value={novoTipo} onChange={(evento) => setNovoTipo(evento.target.value)} >
+                <label className="modal-label" htmlFor="transacao-tipo">Tipo</label>
+                <select name="tipo" id="transacao-tipo" className='campo-entrada' value={novoTipo} onChange={(evento) => setNovoTipo(evento.target.value)} >
                     <option value="entrada">Entrada</option>
                     <option value="saida">Saída</option>
                 </select>
 
 
                 {/* Campo de categoria */}
-                <select className='campo-entrada' value={novaCategoria} onChange={(evento) => setNovaCategoria(evento.target.value)}>
+                <label className="modal-label" htmlFor="transacao-categoria">Categoria</label>
+                <select id="transacao-categoria" className='campo-entrada' value={novaCategoria} onChange={(evento) => setNovaCategoria(evento.target.value)}>
                     {novoTipo === 'entrada' ? (
                         <>
                             <option value="Salário">Salário</option>
@@ -61,7 +64,8 @@ function PainelPrincipal({
                 </select>
 
                 {/* Campo de valor */}
-                <input type="number"
+                <label className="modal-label" htmlFor="transacao-valor">Valor</label>
+                <input id="transacao-valor" type="number"
                     placeholder='valor'
                     className='campo-entrada'
                     value={novoValor}
