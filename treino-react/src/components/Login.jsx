@@ -1,6 +1,6 @@
 //tela de login e registro de usuários
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { registrarUsuario, loginUsuario } from '../services/authServices';
 
 
@@ -10,7 +10,8 @@ function Login(){
     const [senha, setSenha] = useState(''); 
 
     //handlelogin para fazer login do usuário
-    async function handleLogin() {
+    async function handleLogin(evento) {
+        evento.preventDefault();
         try {
             await loginUsuario(email, senha);
             alert('Login bem-sucedido!');
@@ -33,26 +34,30 @@ function Login(){
         <div style={{padding:'20px', textAlign:'center'}}>
             <h2>Login / Cadastro</h2>
 
-            {/* Campo de email */}
-            <input 
-            type="email"
-            placeholder='Seu email'
-            value={email}
-            onChange={(e) => setEmail(e.target.value)} 
-            />
-
-            {/* Campo de senha */}
-            <input 
-            type="password"
-            placeholder='Sua senha'
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)} 
-            />
-
-<br />
-            {/* Botão de login */}
-            <button onClick={handleLogin}>Login</button>
-            <button onClick={handleRegistro}>Registrar</button>
+            <form onSubmit={handleLogin}>
+                <div>
+                    <label htmlFor="login-email">E-mail</label>{' '}
+                    <input
+                        id="login-email"
+                        name="email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
+                </div>
+                <div>
+                    <label htmlFor="login-senha">Senha</label>{' '}
+                    <input
+                        id="login-senha"
+                        name="senha"
+                        type="password"
+                        value={senha}
+                        onChange={(e) => setSenha(e.target.value)}
+                    />
+                </div>
+                <button type="submit">Login</button>
+                <button type="button" onClick={handleRegistro}>Registrar</button>
+            </form>
         </div>
 
     )
