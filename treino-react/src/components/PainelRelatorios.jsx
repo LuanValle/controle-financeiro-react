@@ -30,6 +30,9 @@ function PainelRelatorios({
             <h2 className="titulo-relatorio">Resumo por Categoria</h2>
 
             <div className="lista-resumo">
+            {categoriasUnicas.length === 0 && (
+                <p>Nenhuma despesa com categoria para mostrar.</p>
+            )}
             {categoriasUnicas.map(categoria => {
                 const total = calcularTotalPorCategoria(categoria);
 
