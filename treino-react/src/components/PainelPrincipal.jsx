@@ -111,8 +111,22 @@ function PainelPrincipal({
                                     }</span>
                         </div>
                         <div className="transacao-acoes">
-                            <button type="button" className="btn-editar" onClick={() => iniciarEdicao(transacao)} aria-label="Editar transacao">✏️</button>
-                            <button type="button" className="btn-excluir" onClick={() => excluirTransacao(transacao.id)} aria-label="Excluir transacao">✕</button>
+                            <button
+                                type="button"
+                                className="btn-editar"
+                                onClick={() => iniciarEdicao(transacao)}
+                                aria-label={transacao.descricao?.trim() ? `Editar transação: ${transacao.descricao}` : "Editar transação"}
+                            >
+                                ✏️
+                            </button>
+                            <button
+                                type="button"
+                                className="btn-excluir"
+                                onClick={() => excluirTransacao(transacao.id)}
+                                aria-label={transacao.descricao?.trim() ? `Excluir transação: ${transacao.descricao}` : "Excluir transação"}
+                            >
+                                ✕
+                            </button>
                         </div>
                     </li>
                 ))}
