@@ -94,28 +94,48 @@ function PainelPrincipal({
 
             {/* O map percorre a lista de transaçoes e para cada transaçao ele cria um item de lista (li) com a descricao, valor e tipo da transaçao */}
             <ul className='lista-transacoes'>
-                {transacoesFiltradas.map(transacao => (
-                    <li key={transacao.id} className='transacao-item'
-                        style={{
-                            backgroundColor: transacao.tipo === 'entrada' ? '#dcfce7' : '#fee2e2'
-                        }}>
+                {transacoesFiltradas.map(transacao => {
+                    const descricao = transacao.descricao?.trim();
+                    const valorFormatado = formatarDinheiro(transacao.valor);
+                    const contextoTransacao = descricao ? `${descricao}, ${valorFormatado}` : valorFormatado;
 
-                        {/*area que mostra as informaçoes da transaçao */}
-                        <div className="transacao-info">
-                            <span className="transacao-descricao">{transacao.descricao}</span>
-                            <span className={transacao.tipo === 'entrada' ? 'transacao-valor transacao-valor-entrada' : 'transacao-valor transacao-valor-saida'}>{formatarDinheiro(transacao.valor)}</span>
-                            <span className="transacao-categoria">{transacao.categoria || 'Sem categoria'}</span>
-                            <span className="transacao-data">📅 {transacao.criadoEm 
-                                    ? transacao.criadoEm.toDate().toLocaleDateString('pt-BR')
-                                    : "Sincronizando..."
-                                    }</span>
-                        </div>
-                        <div className="transacao-acoes">
-                            <button type="button" className="btn-editar" onClick={() => iniciarEdicao(transacao)} aria-label="Editar transacao">✏️</button>
-                            <button type="button" className="btn-excluir" onClick={() => excluirTransacao(transacao.id)} aria-label="Excluir transacao">✕</button>
-                        </div>
-                    </li>
-                ))}
+                    return (
+                        <li key={transacao.id} className='transacao-item'
+                            style={{
+                                backgroundColor: transacao.tipo === 'entrada' ? '#dcfce7' : '#fee2e2'
+                            }}>
+
+                            {/*area que mostra as informaçoes da transaçao */}
+                            <div className="transacao-info">
+                                <span className="transacao-descricao">{transacao.descricao}</span>
+                                <span className={transacao.tipo === 'entrada' ? 'transacao-valor transacao-valor-entrada' : 'transacao-valor transacao-valor-saida'}>{valorFormatado}</span>
+                                <span className="transacao-categoria">{transacao.categoria || 'Sem categoria'}</span>
+                                <span className="transacao-data">📅 {transacao.criadoEm
+                                        ? transacao.criadoEm.toDate().toLocaleDateString('pt-BR')
+                                        : "Sincronizando..."
+                                        }</span>
+                            </div>
+                            <div className="transacao-acoes">
+                                <button
+                                    type="button"
+                                    className="btn-editar"
+                                    onClick={() => iniciarEdicao(transacao)}
+                                    aria-label={`Editar transação: ${contextoTransacao}`}
+                                >
+                                    ✏️
+                                </button>
+                                <button
+                                    type="button"
+                                    className="btn-excluir"
+                                    onClick={() => excluirTransacao(transacao.id)}
+                                    aria-label={`Excluir transação: ${contextoTransacao}`}
+                                >
+                                    ✕
+                                </button>
+                            </div>
+                        </li>
+                    );
+                })}
             </ul>
         </div>
     )
