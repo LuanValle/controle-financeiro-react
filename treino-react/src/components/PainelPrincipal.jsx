@@ -1,3 +1,15 @@
+import { formatarDataTransacao } from "../utils/formatarDataTransacao";
+
+function DataTransacao({ transacao }) {
+    const data = formatarDataTransacao(transacao);
+    return (
+        <span className="transacao-data">
+            <span aria-hidden="true">📅 </span>
+            {data ? <time dateTime={data.iso}>{data.texto}</time> : "Data não informada"}
+        </span>
+    );
+}
+
 function PainelPrincipal({
     novaDescricao, setNovaDescricao,
     novoValor, setNovoValor,
@@ -105,10 +117,7 @@ function PainelPrincipal({
                             <span className="transacao-descricao">{transacao.descricao}</span>
                             <span className={transacao.tipo === 'entrada' ? 'transacao-valor transacao-valor-entrada' : 'transacao-valor transacao-valor-saida'}>{formatarDinheiro(transacao.valor)}</span>
                             <span className="transacao-categoria">{transacao.categoria || 'Sem categoria'}</span>
-                            <span className="transacao-data">📅 {transacao.criadoEm 
-                                    ? transacao.criadoEm.toDate().toLocaleDateString('pt-BR')
-                                    : "Sincronizando..."
-                                    }</span>
+                            <DataTransacao transacao={transacao} />
                         </div>
                         <div className="transacao-acoes">
                             <button type="button" className="btn-editar" onClick={() => iniciarEdicao(transacao)} aria-label="Editar transacao">✏️</button>
