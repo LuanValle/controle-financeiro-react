@@ -302,9 +302,7 @@ function App() {
         </div>
         
         {/*Menu de Navegação*/}
-      <div
-        className="nav-menu"
-      >
+      <nav className="nav-menu" aria-label="Seções do controle financeiro">
 
         {/* botao para acessar a tela de controle financeiro */}
         <button
@@ -313,6 +311,7 @@ function App() {
               ? "btn-filtro btn-filtro-ativo"
               : "btn-filtro"
           }
+          aria-current={telaAtual === "principal" ? "true" : undefined}
           onClick={() => setTelaAtual("principal")}
         >
           Dia a Dia
@@ -320,16 +319,19 @@ function App() {
 
         {/* botao para acessar a tela de relatorios financeiros */}
         <button className={telaAtual === "relatorios" ? "btn-filtro btn-filtro-ativo" : "btn-filtro"}
-          onClick={() => setTelaAtual("relatorios")}>Relatorios</button>
+          aria-current={telaAtual === "relatorios" ? "true" : undefined}
+          onClick={() => setTelaAtual("relatorios")}>Relatórios</button>
 
         {/* botao para acessar a tela de planejamento financeiro */}
         <button className={telaAtual === "planejamento" ? "btn-filtro btn-filtro-ativo" : "btn-filtro"} 
+          aria-current={telaAtual === "planejamento" ? "true" : undefined}
           onClick={() => setTelaAtual("planejamento")}>Planejamento</button>
 
         {/* botao para acessar a tela de reserva de emergencia */}
         <button className={telaAtual === "reserva" ? "btn-filtro btn-filtro-ativo" : "btn-filtro"}
+          aria-current={telaAtual === "reserva" ? "true" : undefined}
           onClick={() => setTelaAtual("reserva")}>Reserva de Emergência</button>
-      </div>
+      </nav>
 
       <h2 style={{ color: corSaldo }}>
         Saldo Total: {formatarDinheiro(resultadoSaldo)}
