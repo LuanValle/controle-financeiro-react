@@ -52,11 +52,11 @@ export default function PainelPlanejamento({
 
             {/* Navegaçao entre meses */}
             <div className="planejamento-navegacao">
-                <button onClick={mesAnterior} className="btn-navegacao">{"<"}</button>
-                <h2 className="mes-atual">
+                <button type="button" onClick={mesAnterior} className="btn-navegacao" aria-label="Mês anterior">{"<"}</button>
+                <h2 className="mes-atual" aria-live="polite" aria-atomic="true">
                     {new Date(anoVisualizado, mesVisualizado - 1).toLocaleString('pt-BR', { month: 'long', year: 'numeric' })}
                 </h2>
-                <button onClick={proximoMes} className="btn-navegacao">{">"}</button>
+                <button type="button" onClick={proximoMes} className="btn-navegacao" aria-label="Próximo mês">{">"}</button>
             </div>
 
             <div className="planejamento-tabela-wrapper">
