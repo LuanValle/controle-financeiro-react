@@ -10,6 +10,7 @@ for (const [nome, valor, esperado] of [
   ['inteiro com duas casas', 42, `R$${espacoInquebravel}42,00`],
   ['centavos', 0.25, `R$${espacoInquebravel}0,25`],
   ['separador de milhar', 1234.56, `R$${espacoInquebravel}1.234,56`],
+  ['arredondamento atravessa o milhar', 999.999, `R$${espacoInquebravel}1.000,00`],
   ['saldo negativo', -1234.56, `-R$${espacoInquebravel}1.234,56`],
   ['arredondamento apenas da apresentação', 12.345, `R$${espacoInquebravel}12,35`],
   ['texto numérico com ponto decimal', '1234.56', `R$${espacoInquebravel}1.234,56`],
