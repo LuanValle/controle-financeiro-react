@@ -63,12 +63,12 @@ export default function PainelPlanejamento({
                 <table className="planejamento-tabela">
                     <thead>
                         <tr>
-                            <th>Dia</th>
-                            <th>Entradas</th>
-                            <th>Saidas</th>
-                            <th>Gasto diário</th>
-                            <th>Meta diária</th>
-                            <th>Saldo disponível</th>
+                            <th scope="col">Dia</th>
+                            <th scope="col">Entradas</th>
+                            <th scope="col">Saídas</th>
+                            <th scope="col">Gasto diário</th>
+                            <th scope="col">Meta diária</th>
+                            <th scope="col">Saldo disponível</th>
                         </tr>
                     </thead>
                     <tbody>
