@@ -111,3 +111,22 @@ test('uma saída adicional muda apenas os saldos geral e de saídas', () => {
     assert.equal(saldoPorFiltro(depois, filtro), final, filtro);
   }
 });
+
+test('reclassificar um lançamento mantém o ID e troca seu efeito no saldo', () => {
+  const antes = [
+    { id: 'fixo', tipo: 'entrada', valor: 100 },
+    { id: 'reclassificado', tipo: 'entrada', valor: 25 },
+  ];
+  const depois = antes.map(item => item.id === 'reclassificado'
+    ? { ...item, tipo: 'saida' }
+    : item);
+
+  for (const [lista, idsEntrada, idsSaida, saldo] of [
+    [antes, ['fixo', 'reclassificado'], [], 125],
+    [depois, ['fixo'], ['reclassificado'], 75],
+  ]) {
+    assert.deepEqual(filtrarTransacoes(lista, 'entrada').map(item => item.id), idsEntrada);
+    assert.deepEqual(filtrarTransacoes(lista, 'saida').map(item => item.id), idsSaida);
+    assert.equal(calcularSaldo(filtrarTransacoes(lista, 'todos')), saldo);
+  }
+});
