@@ -111,3 +111,22 @@ test('uma saída adicional muda apenas os saldos geral e de saídas', () => {
     assert.equal(saldoPorFiltro(depois, filtro), final, filtro);
   }
 });
+
+test('corrigir valor de uma saída atualiza sinal e centavos do saldo visível', () => {
+  const antes = Object.freeze([
+    Object.freeze({ id: 'entrada-1', tipo: 'entrada', valor: 100 }),
+    Object.freeze({ id: 'saida-1', tipo: 'saida', valor: 99.75 }),
+  ]);
+  const depois = antes.map(item =>
+    item.id === 'saida-1' ? { ...item, valor: 100.25 } : item
+  );
+  const saldoVisivel = itens => formatarDinheiro(calcularSaldo(itens));
+
+  assert.equal(saldoVisivel(antes), 'R$\u00a00,25');
+  assert.equal(saldoVisivel(depois), '-R$\u00a00,25');
+  assert.deepEqual(filtrarTransacoes(depois, 'entrada'), [antes[0]]);
+  assert.deepEqual(filtrarTransacoes(depois, 'saida'), [
+    { id: 'saida-1', tipo: 'saida', valor: 100.25 },
+  ]);
+  assert.equal(antes[1].valor, 99.75);
+});
