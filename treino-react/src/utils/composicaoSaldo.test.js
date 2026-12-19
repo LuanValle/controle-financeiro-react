@@ -111,3 +111,18 @@ test('uma saída adicional muda apenas os saldos geral e de saídas', () => {
     assert.equal(saldoPorFiltro(depois, filtro), final, filtro);
   }
 });
+
+test('remover a última saída zera apenas o subtotal de saídas e recompõe o saldo geral', () => {
+  const antes = Object.freeze([
+    Object.freeze({ id: 'entrada-1', tipo: 'entrada', valor: 100 }),
+    Object.freeze({ id: 'saida-1', tipo: 'saida', valor: 40 }),
+  ]);
+  const depois = antes.filter(({ id }) => id !== 'saida-1');
+
+  assert.equal(calcularSaldo(filtrarTransacoes(antes, 'todos')), 60);
+  assert.deepEqual(filtrarTransacoes(depois, 'saida'), []);
+  assert.equal(calcularSaldo(filtrarTransacoes(depois, 'saida')), 0);
+  assert.equal(calcularSaldo(filtrarTransacoes(depois, 'entrada')), 100);
+  assert.equal(calcularSaldo(filtrarTransacoes(depois, 'todos')), 100);
+  assert.equal(antes.length, 2);
+});
