@@ -111,3 +111,21 @@ test('uma saída adicional muda apenas os saldos geral e de saídas', () => {
     assert.equal(saldoPorFiltro(depois, filtro), final, filtro);
   }
 });
+
+test('corrigir uma saída não altera outra saída de mesmo valor', () => {
+  const antes = [
+    { id: 'entrada', tipo: 'entrada', valor: 100 },
+    { id: 'saida-a', tipo: 'saida', valor: 25 },
+    { id: 'saida-b', tipo: 'saida', valor: 25 },
+  ];
+  const depois = antes.map(item => item.id === 'saida-a'
+    ? { ...item, valor: 40 }
+    : item);
+  const saidas = filtrarTransacoes(depois, 'saida');
+
+  assert.deepEqual(saidas.map(({ id, valor }) => [id, valor]),
+    [['saida-a', 40], ['saida-b', 25]]);
+  assert.equal(calcularSaldo(filtrarTransacoes(antes, 'todos')), 50);
+  assert.equal(calcularSaldo(saidas), -65);
+  assert.equal(calcularSaldo(filtrarTransacoes(depois, 'todos')), 35);
+});
