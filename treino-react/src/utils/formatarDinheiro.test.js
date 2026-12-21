@@ -23,3 +23,7 @@ test('formatarDinheiro não interpreta vírgula como separador decimal de entrad
   // Documenta o limite atual: formatar não substitui validar/converter formulário.
   assert.equal(formatarDinheiro('12,34'), `R$${espacoInquebravel}NaN`);
 });
+
+test('formatarDinheiro conserva o sinal ao arredondar meio centavo negativo', () => {
+  assert.equal(formatarDinheiro(-12.345), `-R$${espacoInquebravel}12,35`);
+});
