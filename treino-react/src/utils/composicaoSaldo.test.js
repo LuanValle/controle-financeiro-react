@@ -111,3 +111,19 @@ test('uma saída adicional muda apenas os saldos geral e de saídas', () => {
     assert.equal(saldoPorFiltro(depois, filtro), final, filtro);
   }
 });
+
+test('subtotais superiores a mil reais mantêm centavos e sinal no BRL', () => {
+  const dados = Object.freeze([
+    Object.freeze({ tipo: 'entrada', valor: 1500.25 }),
+    Object.freeze({ tipo: 'entrada', valor: 100.50 }),
+    Object.freeze({ tipo: 'saida', valor: 2000.75 }),
+    Object.freeze({ tipo: 'saida', valor: 650.25 }),
+  ]);
+  for (const [filtro, esperado] of [
+    ['entrada', 'R$\u00a01.600,75'],
+    ['saida', '-R$\u00a02.651,00'],
+    ['todos', '-R$\u00a01.050,25'],
+  ]) {
+    assert.equal(formatarDinheiro(calcularSaldo(filtrarTransacoes(dados, filtro))), esperado);
+  }
+});
